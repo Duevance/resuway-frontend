@@ -32,7 +32,7 @@ export function Pricing() {
     <Section id="pricing">
       <Eyebrow>Pricing</Eyebrow>
       <H2>Clear prices. Clear inclusions.</H2>
-      <p className="mt-4 text-sm font-medium text-ochre">{pricing.note}</p>
+      
       {pricing.annualEnabled && (
         <div role="group" aria-label="Billing period" className="mt-8 inline-flex rounded-xl border border-line bg-paper2 p-1 text-sm font-semibold">
           {([["Monthly", false], ["Annual", true]] as const).map(([l, v]) => (

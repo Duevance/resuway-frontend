@@ -8,7 +8,7 @@ import { BillingToggle, PlanCards } from "../../components/PlanCards";
 import { Field, Input, Select, Textarea } from "../../components/kit";
 import { ErrorBanner, btn, useTitle } from "../../components/common";
 import { about, comparison, guides, legalDocs, pricingFaqs } from "../../config/content";
-import { legal, pricing, site } from "../../config/site";
+import { site } from "../../config/site";
 import { publicApi } from "../../api/public";
 import { ApiError } from "../../api/errors";
 import { compact, validateEmail, validateRequired } from "../../schemas/validation";
@@ -27,7 +27,7 @@ export function PricingPage() {
   useTitle("Pricing"); const [open, setOpen] = useState<number | null>(0);
   return (
     <PublicLayout>
-      <Hero eyebrow="Pricing" title="Clear prices. Clear inclusions.">{pricing.note}</Hero>
+      <Hero eyebrow="Pricing" title="Clear prices. Clear inclusions." />
       <Section className="!pt-0"><PlanCtas /></Section>
       <Section className="bg-wash">
         <H2>Compare plans</H2>
