@@ -1,0 +1,4 @@
+import { Link } from "react-router-dom";
+export default function NotFound() {
+  return <div className="relative grid min-h-screen place-items-center overflow-hidden px-5 text-center"><span aria-hidden className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-violet/20 blur-3xl" /><span aria-hidden className="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-teal/20 blur-3xl" /><div className="relative"><p className="text-gradient font-display text-8xl">404</p><h1 className="mt-2 font-display text-3xl">This page does not exist.</h1><p className="mx-auto mt-2 max-w-sm text-mute">The link may be out of date, or the page may have moved.</p><Link to="/" className="mt-7 inline-flex items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-btn transition hover:brightness-110">Back to home</Link></div></div>;
+}

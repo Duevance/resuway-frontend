@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resuway · Career profile, job match and application prep</title>
+<meta name="application-name" content="Resuway" />
+<meta name="description" content="Resuway is an intelligent career workspace: one career profile, honest job matching, tailored resumes and cover letters, and interview preparation for every application." />
+<meta name="theme-color" content="#f6f4ff" />
+<meta name="color-scheme" content="light dark" />
+<meta property="og:site_name" content="Resuway" />
+<meta property="og:title" content="Resuway · Build your career profile once. Prepare for every opportunity." />
+<meta property="og:description" content="Career profile, job match, tailored applications and interview prep in one workspace. No fabricated experience." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Resuway" />
+<link rel="icon" type="image/svg+xml" href="/brand/resuway-icon.svg" />
+<link rel="shortcut icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+<!-- Resolve the theme before first paint so there is no flash. Keep key and logic in sync with src/theme.tsx -->
+<script>
+(function () {
+  var t = "system";
+  try { var v = localStorage.getItem("resuway.theme"); if (v === "light" || v === "dark" || v === "system") t = v; } catch (e) {}
+  var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var r = document.documentElement;
+  r.setAttribute("data-theme", dark ? "dark" : "light"); r.style.colorScheme = dark ? "dark" : "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", dark ? "#0e0a29" : "#f6f4ff");
+})();
+</script>
+<style>html{background:#f6f4ff}html[data-theme="dark"]{background:#0e0a29}</style>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/geist/wght.css";
+
+/* ------------------------------------------------------------------
+   Resuway design tokens — "Aurora"
+   A vibrant, intelligent career-tech identity: midnight indigo ink,
+   a lavender-mist canvas, and five signal colours with clear jobs:
+     violet  → brand, primary actions, focus
+     indigo  → intelligence / AI-assisted surfaces, links
+     teal    → progress, success, verified
+     coral   → attention, destructive, the mark's ember
+     amber   → warmth, pending, highlights
+   Token names from the previous system are kept (ember, moss, ochre…)
+   so every existing utility inherits the new look; they now map to
+   the new palette semantically (moss = teal, ochre = amber).
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f6f4ff;      /* app canvas: lavender mist */
+  --color-paper2: #ece8fc;     /* sunken fills, hover wash */
+  --color-ink: #1a1347;        /* midnight indigo */
+  --color-ink2: #2b2170;       /* ink hover / pressed */
+  --color-mute: #5a5685;       /* secondary text, 6:1 on canvas */
+  --color-line: #e4dff7;       /* hairlines: cards, dividers */
+  --color-edge: #cdc6ee;       /* outlined controls */
+  --color-field: #8a85b8;      /* form-control boundary, 3:1 on white */
+  --color-surface: #ffffff;    /* cards, inputs, menus, dialogs */
+  --color-scrim: #0d0a2e;      /* modal backdrop */
+  --color-ember-solid: #d1301b;      /* filled destructive button (white text) */
+  --color-ember-solid-deep: #aa2412;
+
+  --color-violet: #6d28d9;     /* rich violet: brand + primary */
+  --color-violet-deep: #5b21b6;
+  --color-violetbg: #f0e8ff;
+  --color-indigo: #4338ff;     /* electric indigo */
+  --color-indigo-deep: #3328d6;
+  --color-indigobg: #e8e7ff;
+  --color-teal: #0fb5a4;       /* vibrant teal (fills) */
+  --color-moss: #0a7a6e;       /* teal for text on light: success */
+  --color-mossbg: #d7f5ef;
+  --color-coral: #ff5e4d;      /* coral (fills, gradients) */
+  --color-ember: #d1301b;      /* coral for text on light: attention / destructive */
+  --color-ember-deep: #aa2412;
+  --color-emberbg: #ffe9e4;
+  --color-amber: #ffb020;      /* warm amber (fills) */
+  --color-ochre: #8a5300;      /* amber for text on light: pending */
+  --color-ochrebg: #fff1d0;
+
+  --font-display: "Bricolage Grotesque Variable", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* radius scale: controls 10, surfaces 16, overlays 22 */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.375rem;
+
+  /* elevation: indigo-tinted, never grey */
+  --shadow-xs: 0 1px 1px rgb(38 20 120 / 0.05);
+  --shadow-card: 0 1px 2px rgb(38 20 120 / 0.05), 0 4px 14px -6px rgb(38 20 120 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(38 20 120 / 0.05), 0 14px 30px -12px rgb(60 30 170 / 0.28);
+  --shadow-pop: 0 2px 6px rgb(38 20 120 / 0.08), 0 24px 48px -14px rgb(50 25 150 / 0.4);
+  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(50 25 150 / 0.35), 0 6px 14px -6px rgb(80 40 220 / 0.55);
+  --shadow-glow: 0 0 0 1px rgb(109 40 217 / 0.12), 0 12px 32px -12px rgb(109 40 217 / 0.45);
+}
+
+/* Gradient surfaces as utilities so hover:/md: variants still apply */
+@utility bg-brand { background-image: linear-gradient(135deg, #7c3aed 0%, #5b3cf0 48%, #4338ff 100%); }
+@utility bg-warm { background-image: linear-gradient(135deg, #ff5e4d 0%, #ff8a3d 55%, #ffb020 100%); }
+@utility bg-fresh { background-image: linear-gradient(135deg, #0fb5a4 0%, #2f8fe8 100%); }
+@utility bg-night { background-image: linear-gradient(165deg, #1a1050 0%, #2a1a7a 55%, #3a1f9e 100%); }
+@utility bg-aurora { background-image: radial-gradient(60% 90% at 8% 0%, rgb(15 181 164 / 0.42), transparent 60%), radial-gradient(55% 90% at 100% 10%, rgb(255 94 77 / 0.38), transparent 62%), linear-gradient(135deg, #3b1ba6 0%, #4a2ee6 55%, #5b3cf0 100%); }
+@utility bg-deepteal { background-image: radial-gradient(60% 100% at 100% 0%, rgb(67 56 255 / 0.5), transparent 60%), linear-gradient(135deg, #064e5a 0%, #0a7a6e 60%, #0b8f7f 100%); }
+@utility bg-wash { background-image: linear-gradient(135deg, var(--wash-a) 0%, var(--wash-b) 55%, var(--wash-c) 100%); }
+@utility text-gradient { background-image: linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 55%, var(--grad-c) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ------------------------------------------------------------------
+   Theme system. Light is the default. The inline script in index.html
+   sets data-theme="light|dark" on <html> before first paint, and
+   src/theme.tsx keeps it in sync (including OS changes in System mode).
+   Every colour utility reads these variables, so components never need
+   dark: variants.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --wash-a: #f0e8ff; --wash-b: #e8e7ff; --wash-c: #dcf6f2;
+  --grad-a: #6d28d9; --grad-b: #4338ff; --grad-c: #0fb5a4;
+  --glass: rgb(255 255 255 / 0.78);
+  --bg-glow-1: rgb(109 40 217 / 0.10); --bg-glow-2: rgb(15 181 164 / 0.09); --bg-glow-3: rgb(255 176 32 / 0.07);
+  --dot: rgb(109 40 217 / 0.16);
+  --shine: rgb(255 255 255 / 0.7);
+  --kw-on: rgb(109 40 217 / .2);
+  --sel: rgb(109 40 217 / 0.2);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0e0a29;      /* midnight canvas */
+  --color-paper2: #1a1444;     /* sunken fills, hover wash */
+  --color-surface: #16113a;    /* raised cards: one step above canvas */
+  --color-ink: #efecff;        /* 15:1 on canvas */
+  --color-ink2: #ffffff;
+  --color-mute: #aaa5d9;       /* 7:1 on canvas, 6:1 on surface */
+  --color-line: #2a2263;
+  --color-edge: #3b3283;
+  --color-field: #7c76c6;      /* 3.4:1 on surface */
+  --color-scrim: #05031a;
+
+  --color-violet: #a98bff;     /* text/link violet, 6.8:1 */
+  --color-violet-deep: #c4b0ff;
+  --color-violetbg: #2a1e70;
+  --color-indigo: #8b92ff;
+  --color-indigo-deep: #b0b5ff;
+  --color-indigobg: #222068;
+  --color-teal: #2dd4bf;
+  --color-moss: #5eead4;
+  --color-mossbg: #0c3a42;
+  --color-coral: #ff7a6b;
+  --color-ember: #ff8f80;
+  --color-ember-deep: #ffb0a5;
+  --color-emberbg: #43192f;
+  --color-amber: #ffc247;
+  --color-ochre: #ffcb70;
+  --color-ochrebg: #3b2b12;
+  --color-ember-solid: #e0402a;
+  --color-ember-solid-deep: #c23420;
+
+  --shadow-xs: 0 1px 1px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px -8px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 34px -12px rgb(0 0 0 / 0.65);
+  --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.5), 0 26px 52px -14px rgb(0 0 0 / 0.75);
+  --shadow-glow: 0 0 0 1px rgb(169 139 255 / 0.25), 0 12px 32px -12px rgb(124 58 237 / 0.6);
+
+  --wash-a: #241a66; --wash-b: #1c1a63; --wash-c: #10384a;
+  --grad-a: #c4b0ff; --grad-b: #8b92ff; --grad-c: #2dd4bf;
+  --glass: rgb(14 10 41 / 0.78);
+  --bg-glow-1: rgb(124 58 237 / 0.22); --bg-glow-2: rgb(15 181 164 / 0.14); --bg-glow-3: rgb(255 94 77 / 0.08);
+  --dot: rgb(169 139 255 / 0.2);
+  --shine: rgb(255 255 255 / 0.08);
+  --kw-on: rgb(169 139 255 / .3);
+  --sel: rgb(169 139 255 / 0.35);
+}
+/* Text on bright warm/teal fills always stays dark, in both themes */
+.text-ink:is(.bg-warm, .bg-amber, .bg-coral, .bg-teal) { color: #1a1347; }
+/* Sidebar and dark hero panels get a hairline in dark mode so they separate from the canvas */
+:root[data-theme="dark"] aside.bg-night { border-right: 1px solid rgb(255 255 255 / 0.08); }
+/* Document previews (resume) stay paper-white so what you see is what prints and exports */
+.doc-paper { --color-ink: #1a1347; --color-ink2: #2b2170; --color-mute: #5a5685; --color-line: #e4dff7; --color-edge: #cdc6ee; --color-field: #8a85b8; --color-surface: #fff; --color-paper: #f6f4ff; --color-paper2: #ece8fc; --color-violet: #6d28d9; --color-violet-deep: #5b21b6; --color-violetbg: #f0e8ff; --color-moss: #0a7a6e; --color-ochre: #8a5300; --color-ember: #d1301b; background-color: #fff; color: #1a1347; color-scheme: light; }
+
+@layer base {
+  html { scroll-behavior: smooth; text-size-adjust: 100%; }
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(52rem 34rem at 105% -8%, var(--bg-glow-1), transparent 62%),
+      radial-gradient(44rem 30rem at -8% 2%, var(--bg-glow-2), transparent 60%),
+      radial-gradient(40rem 28rem at 60% 115%, var(--bg-glow-3), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-ink); font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.55; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  .font-display { font-weight: 600; letter-spacing: -0.022em; font-variation-settings: "opsz" 48; }
+  ::selection { background: var(--sel); }
+  button:not(:disabled), [role="tab"], [role="switch"], summary { cursor: pointer; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-violet); }
+  ::-webkit-scrollbar { height: 10px; width: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--color-edge); border-radius: 999px; border: 2px solid var(--color-paper); }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+section[id], footer[id] { scroll-margin-top: 5rem; }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; }
+
+/* Tabular figures for any numeric readout */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* Dotted canvas behind empty states and the pipeline route */
+.route-bg { background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 16px 16px; }
+
+/* Soft glass for floating bars */
+.glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+
+/* Gradient hairline border for the single "hero" surface per page */
+.ring-brand { position: relative; }
+.ring-brand::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgb(109 40 217 / 0.55), rgb(15 181 164 / 0.45), rgb(255 94 77 / 0.4)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+@keyframes sweep { 0%,100% { transform: translateY(0); opacity: 0 } 10%,90% { opacity: .9 } 50% { transform: translateY(150px) } }
+.kw { animation: lit 6s ease-in-out infinite; }
+@keyframes lit { 0%,15% { background: transparent } 25%,85% { background: var(--kw-on) } 100% { background: transparent } }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.draw { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 1.6s .4s ease forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.rise { animation: rise .28s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+.fade { animation: fade .18s ease both; }
+@keyframes sheet { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+.sheet { animation: sheet .26s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+.shimmer { background-image: linear-gradient(100deg, transparent 20%, var(--shine) 50%, transparent 80%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; min-height: 0 !important; border: 0 !important; box-shadow: none !important; display: block !important; padding: 0 !important; margin: 0 !important; font-size: 10pt !important; color: #111 !important; }
+  .resume-section { break-inside: avoid; page-break-inside: avoid; }
+  .resume-section h3 { break-after: avoid; page-break-after: avoid; }
+  .resume-header { break-after: avoid; page-break-after: avoid; }
+  a { color: #111 !important; text-decoration: none !important; }
+}
+
+/* Resume Studio rich-text preview */
+.resume-rich-content { overflow-wrap: anywhere; }
+.resume-rich-content p, .resume-rich-content div { margin-bottom: var(--resume-paragraph-gap, 3px); }
+.resume-rich-content ul { list-style: disc; margin: .25rem 0 .5rem 1.25rem; }
+.resume-rich-content ol { list-style: decimal; margin: .25rem 0 .5rem 1.25rem; }
+.resume-rich-content a { color: var(--resume-accent, #6654bf); text-decoration: underline; }
+.resume-rich-content h1, .resume-rich-content h2, .resume-rich-content h3 { font-weight: 700; margin: .5rem 0 .25rem; }

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Resuway Dark Mode Logo</title>
+  <desc id="desc">Resuway resume and growth icon with a white and blue-purple wordmark, on a transparent background.</desc>
+  <defs>
+    <linearGradient id="iconBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087BFA"/>
+      <stop offset="0.58" stop-color="#0755E8"/>
+      <stop offset="1" stop-color="#3428E9"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0754D9"/>
+      <stop offset="0.55" stop-color="#1264F2"/>
+      <stop offset="1" stop-color="#087BFA"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4130E9"/>
+      <stop offset="1" stop-color="#8B20E9"/>
+    </linearGradient>
+    <linearGradient id="wordGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#087BFA"/>
+      <stop offset="1" stop-color="#5526E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Resume/document mark -->
+  <g transform="translate(18 23)">
+    <path d="M42 18 C42 0 58 -14 80 -14 H205 C255 -14 291 18 300 66
+             L309 111 L263 132 L245 106 C240 76 220 58 190 58 H81
+             C65 58 57 67 56 84 L43 231 Z" fill="url(#iconBlue)"/>
+    <path d="M65 58 H180 C211 58 231 79 231 108 C231 135 211 153 181 153
+             H91 L79 184 L67 211 Z" fill="#fff"/>
+    <path d="M94 124 H191 M94 155 H177 M94 186 H143" fill="none"
+          stroke="#A9C2F7" stroke-width="13" stroke-linecap="round"/>
+    <path d="M113 77 L119 91 L134 97 L119 103 L113 118 L107 103 L92 97 L107 91 Z"
+          fill="#0874F5"/>
+    <!-- Upward growth arrow -->
+    <path d="M48 280 C108 248 163 231 215 197 C252 173 279 143 300 111
+             L282 99 L342 72 L337 137 L320 121
+             C291 166 258 204 216 233 C164 269 107 289 57 315
+             C36 326 15 316 13 298 C11 290 23 282 48 280 Z"
+          fill="url(#swoosh)"/>
+    <!-- Purple lower stroke -->
+    <path d="M215 233 L264 216 C279 211 294 216 304 229 L347 294
+             C352 302 347 309 337 309 H271 C260 309 252 304 245 294
+             L205 244 Z" fill="url(#purple)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="Inter, Arial, Helvetica, sans-serif" font-size="145" font-weight="800" letter-spacing="-6">
+    <text x="430" y="222" fill="#F8FAFF">Resu</text>
+    <text x="786" y="222" fill="url(#wordGradient)">way</text>
+  </g>
+</svg>
